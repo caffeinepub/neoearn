@@ -1,0 +1,280 @@
+{
+  "kind": "build_request",
+  "title": "NeoEarn futuristic universe-themed site with auth, dashboard, referrals, admin tasks, and leaderboard",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a responsive landing page for “NeoEarn” with a consistent futuristic 2050 universe theme: dark space background (black + deep purple gradient), neon glowing accents (blue and pink), glassmorphism cards, smooth hover/transition animations, and clean modern futuristic typography.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a futuristic, modern, universe-themed website called \"NeoEarn\".\nDesign Style:\nDark space background (black + deep purple gradient)\nNeon glowing buttons (blue and pink)\nGlassmorphism cards\nSmooth animations\nParticle/star background effect\n3D futuristic UI\nLooks like it belongs in the year 2050"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Landing page uses a dark space gradient background and glassmorphism card styling across sections",
+        "Buttons and key CTAs have neon glow styling in blue/pink and visible hover/focus states",
+        "Typography is modern and consistent; spacing and layout are coherent on mobile and desktop"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement the required landing page sections and content in English: Hero section with headline exactly “Earn From The Future 🚀” and a primary CTA button labeled exactly “Start Earning Free”; How It Works section with 3 steps and icons; Earning Methods section covering Freelancing, AI Tasks/Quizzes, Notes Selling, and Referral Program; Live earnings counter section; Student leaderboard section; Testimonials section; Footer with social links.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Sections Required:\nHero section with headline: \"Earn From The Future 🚀\"\nCall-to-action button: \"Start Earning Free\"\nHow It Works (3 steps with icons)\nEarning Methods (Freelancing, AI Tasks, Notes Selling, Referral Program)\nLive earnings counter\nStudent leaderboard section\nTestimonials\nFooter with social links"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All listed sections render on the landing page with the specified headings/labels",
+        "Hero CTA is visually prominent and keyboard accessible",
+        "Footer includes social link placeholders (e.g., X, Instagram, YouTube, Discord) with safe external-link handling (target=_blank + rel)"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add a particle/star background effect that performs well and can be toggled or reduced for users who prefer reduced motion.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Particle/star background effect\nSmooth animations"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Star/particle effect renders behind content without harming readability",
+        "Animations respect prefers-reduced-motion (reduced or disabled when enabled)",
+        "No major FPS drops on typical laptops/phones (keep particle count reasonable)"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add a subtle “3D futuristic UI” feel using depth cues (e.g., layered glass cards, lighting/glow, parallax) and optionally a lightweight 3D accent element (e.g., rotating wireframe orb) without blocking usability.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "3D futuristic UI"
+        ]
+      },
+      "acceptanceCriteria": [
+        "UI shows consistent depth styling (shadows/blur/border highlights) on cards and panels",
+        "Any 3D accent is decorative, non-blocking, and hidden/reduced on small screens if needed",
+        "Interactions remain usable and readable on mobile"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement student authentication using Internet Identity (login/logout) and use the authenticated principal as the student identity for all student features.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Features:\nStudent login & signup system"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Unauthenticated users can access the landing page but are prompted to log in to access the dashboard",
+        "Authenticated session shows user state (logged in/logged out) in the UI",
+        "Backend methods that modify student data require a valid caller identity"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Create a student dashboard page that displays: a task list (micro tasks / AI tasks / freelancing opportunities / note selling tasks as task types), a wallet balance display, and a referral summary panel.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Features:\nDashboard with task list\nWallet balance display\nReferral tracking system"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard is only accessible to authenticated users",
+        "Task list loads from backend and shows at least: title, type/category, reward, and status",
+        "Wallet balance is shown in a dedicated widget/panel and updates after completing a task or receiving referral rewards",
+        "Referral panel shows the user referral code/link and basic stats (e.g., total referrals, rewards earned)"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Implement core backend data models and APIs in the single Motoko main actor to support: task creation/listing, per-student task status (e.g., available/in-progress/completed), wallet balances, referral relationships, and a computed leaderboard.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "The website helps students earn money online for free through micro tasks, freelancing, AI quizzes, note selling, and referral rewards.\nFeatures:\nDashboard with task list\nWallet balance display\nReferral tracking system\nStudent leaderboard section\nAdmin panel to add tasks"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes query methods for public/anonymous landing page data (e.g., leaderboard, testimonials if stored, earnings counter seed) without leaking private student data",
+        "Backend exposes authenticated methods for student-specific reads/writes (tasks status, wallet, referrals)",
+        "Leaderboard can be derived deterministically from stored student earnings metrics",
+        "All backend logic remains within a single Motoko actor (no additional services)"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Add an admin panel UI and backend authorization to allow admins to add/manage tasks (create, update, enable/disable, and list). Provide an initial admin allowlist mechanism that can be configured in code.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Admin panel to add tasks"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Only authorized admin principals can access admin UI routes and invoke admin backend methods",
+        "Admin can create a task with at least: title, description, category/type, reward amount, and active flag",
+        "Non-admin users cannot call admin methods (backend rejects)"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Implement the live earnings counter component on the landing page with a believable animated count-up effect, backed by a backend value and/or deterministic client-side animation, without requiring real-time sockets.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Live earnings counter"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Counter animates smoothly on load and when visible (intersection/scroll-based trigger acceptable)",
+        "Value persists or is derived from backend state (e.g., total rewards distributed) and does not require WebSockets",
+        "Animation respects prefers-reduced-motion"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Implement the student leaderboard section to display a ranked list of students (privacy-safe) with earnings and/or points, sourced from backend.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Student leaderboard section"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Leaderboard displays rank, display name/alias (not raw principal by default), and earnings/points",
+        "Backend provides a query method to fetch top N leaderboard entries",
+        "UI handles empty state gracefully"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Add testimonial data and rendering (static seed data is acceptable initially) with the same glassmorphism/neon styling and responsive layout.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Testimonials"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Testimonials render as cards with name, short quote, and optional rating/role",
+        "Layout adapts to mobile (single column) and desktop (grid)"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Create an “AdSense-ready” layout by reserving clearly marked ad slots (placeholders) in non-intrusive positions (e.g., between sections, sidebar area on desktop) without integrating any external ad scripts.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "AdSense-ready layout"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Ad placeholder components exist with standard ad sizes (e.g., 320x100 mobile, 728x90 leaderboard, 300x250 rectangle)",
+        "No third-party ad scripts are included; placeholders are purely layout-ready",
+        "Ad slots do not break responsiveness or overlap key CTAs"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Ensure all pages/sections are fully responsive and accessible: keyboard navigable, proper contrast for neon-on-dark, and usable on common mobile breakpoints.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Make it responsive for mobile and desktop.\nUse modern fonts, smooth hover effects, and clean futuristic typography."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Meets basic accessibility: focus styles visible, semantic headings, buttons/links labeled",
+        "No horizontal scrolling on mobile; sections stack correctly",
+        "Primary CTA remains prominent and reachable on mobile"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Add required generated static images to the frontend and use them in the UI (logo/favicon/hero background) from the static assets directory (do not serve images through the backend).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a futuristic, modern, universe-themed website called \"NeoEarn\".\nDark space background (black + deep purple gradient)\nLooks like it belongs in the year 2050"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images are stored under frontend/public/assets/generated and referenced directly by the frontend",
+        "Site uses the generated logo in the navbar/hero and the favicon in the document head",
+        "Hero/landing visuals incorporate the generated space background (or blended with gradients) without harming readability"
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor (no additional backend services).",
+    "Do not edit files under frontend/src/components/ui or other immutable paths listed in SYSTEM_CONTEXT; compose them instead.",
+    "Use Internet Identity for authentication (no third-party auth providers).",
+    "No external databases or third-party real-time systems (no WebSockets)."
+  ],
+  "nonGoals": [
+    "Implementing real-money payouts, payment processing, or banking integrations.",
+    "Integrating actual Google AdSense scripts or validating AdSense compliance (placeholders/layout only).",
+    "Building a full marketplace for notes with file storage and moderation (initial scope is UI + task/referral primitives).",
+    "Adding third-party social media API integrations beyond simple outbound links."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Futuristic “NeoEarn” neon logomark on transparent background (neoearn-logo.dim_512x512.png)",
+      "Simplified neon “N” favicon on transparent background (neoearn-favicon.dim_64x64.png)",
+      "Deep-space nebula starfield hero background with subtle purple tones (neoearn-hero-bg.dim_1920x1080.png)"
+    ],
+    "edits": []
+  }
+}

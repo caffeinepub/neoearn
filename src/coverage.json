@@ -1,0 +1,378 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-14T19:53:16.823Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 14,
+    "implemented": 13,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Create a responsive landing page for “NeoEarn” with a consistent futuristic 2050 universe theme: dark space background (black + deep purple gradient), neon glowing accents (blue and pink), glassmorphism cards, smooth hover/transition animations, and clean modern futuristic typography.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/index.css",
+          "frontend/src/components/layout/NeoLayout.tsx",
+          "frontend/src/pages/LandingPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/index.css",
+          "frontend/src/components/layout/NeoLayout.tsx",
+          "frontend/src/pages/LandingPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-10",
+        "summary": "Implement the student leaderboard section to display a ranked list of students (privacy-safe) with earnings and/or points, sourced from backend.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/landing/LeaderboardSection.tsx",
+          "frontend/src/hooks/useLeaderboard.ts",
+          "frontend/src/pages/LandingPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/landing/LeaderboardSection.tsx",
+          "frontend/src/pages/LandingPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Add testimonial data and rendering (static seed data is acceptable initially) with the same glassmorphism/neon styling and responsive layout.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/data/testimonials.ts",
+          "frontend/src/components/landing/TestimonialsSection.tsx",
+          "frontend/src/pages/LandingPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/data/testimonials.ts",
+          "frontend/src/components/landing/TestimonialsSection.tsx",
+          "frontend/src/pages/LandingPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Create an “AdSense-ready” layout by reserving clearly marked ad slots (placeholders) in non-intrusive positions (e.g., between sections, sidebar area on desktop) without integrating any external ad scripts.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/ads/AdSlot.tsx",
+          "frontend/src/pages/LandingPage.tsx",
+          "frontend/src/pages/DashboardPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/ads/AdSlot.tsx",
+          "frontend/src/pages/LandingPage.tsx",
+          "frontend/src/pages/DashboardPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-13",
+        "summary": "Ensure all pages/sections are fully responsive and accessible: keyboard navigable, proper contrast for neon-on-dark, and usable on common mobile breakpoints.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/index.css",
+          "frontend/src/pages/LandingPage.tsx",
+          "frontend/src/pages/DashboardPage.tsx",
+          "frontend/src/pages/AdminPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/index.css",
+          "frontend/src/pages/LandingPage.tsx",
+          "frontend/src/pages/DashboardPage.tsx",
+          "frontend/src/pages/AdminPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-14",
+        "summary": "Add required generated static images to the frontend and use them in the UI (logo/favicon/hero background) from the static assets directory (do not serve images through the backend).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/public/assets/generated/neoearn-logo.dim_512x512.png",
+          "frontend/public/assets/generated/neoearn-favicon.dim_64x64.png",
+          "frontend/public/assets/generated/neoearn-hero-bg.dim_1920x1080.png",
+          "frontend/index.html",
+          "frontend/src/components/layout/NeoHeader.tsx",
+          "frontend/src/components/layout/NeoLayout.tsx",
+          "frontend/src/pages/LandingPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/public/assets/generated/neoearn-logo.dim_512x512.png",
+          "frontend/public/assets/generated/neoearn-favicon.dim_64x64.png",
+          "frontend/public/assets/generated/neoearn-hero-bg.dim_1920x1080.png",
+          "frontend/index.html",
+          "frontend/src/components/layout/NeoHeader.tsx",
+          "frontend/src/components/layout/NeoLayout.tsx",
+          "frontend/src/pages/LandingPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Implement the required landing page sections and content in English: Hero section with headline exactly “Earn From The Future 🚀” and a primary CTA button labeled exactly “Start Earning Free”; How It Works section with 3 steps and icons; Earning Methods section covering Freelancing, AI Tasks/Quizzes, Notes Selling, and Referral Program; Live earnings counter section; Student leaderboard section; Testimonials section; Footer with social links.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/LandingPage.tsx",
+          "frontend/src/components/landing/HowItWorks.tsx",
+          "frontend/src/components/landing/EarningMethods.tsx",
+          "frontend/src/components/landing/Footer.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/LandingPage.tsx",
+          "frontend/src/components/landing/HowItWorks.tsx",
+          "frontend/src/components/landing/EarningMethods.tsx",
+          "frontend/src/components/landing/Footer.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Add a particle/star background effect that performs well and can be toggled or reduced for users who prefer reduced motion.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/effects/StarfieldBackground.tsx",
+          "frontend/src/hooks/usePrefersReducedMotion.ts",
+          "frontend/src/components/controls/MotionToggle.tsx",
+          "frontend/src/components/layout/NeoLayout.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/effects/StarfieldBackground.tsx",
+          "frontend/src/hooks/usePrefersReducedMotion.ts",
+          "frontend/src/components/layout/NeoLayout.tsx"
+        ]
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Add a subtle “3D futuristic UI” feel using depth cues (e.g., layered glass cards, lighting/glow, parallax) and optionally a lightweight 3D accent element (e.g., rotating wireframe orb) without blocking usability.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/effects/OrbAccent.tsx",
+          "frontend/src/hooks/useParallax.ts",
+          "frontend/src/index.css",
+          "frontend/src/pages/LandingPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/effects/OrbAccent.tsx",
+          "frontend/src/index.css",
+          "frontend/src/pages/LandingPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Implement student authentication using Internet Identity (login/logout) and use the authenticated principal as the student identity for all student features.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/auth/LoginButton.tsx",
+          "frontend/src/components/auth/ProfileSetupModal.tsx",
+          "frontend/src/hooks/useCurrentUser.ts",
+          "frontend/src/components/routing/ProtectedRoute.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/auth/ProfileSetupModal.tsx",
+          "frontend/src/hooks/useCurrentUser.ts",
+          "frontend/src/components/routing/ProtectedRoute.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Create a student dashboard page that displays: a task list (micro tasks / AI tasks / freelancing opportunities / note selling tasks as task types), a wallet balance display, and a referral summary panel.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/DashboardPage.tsx",
+          "frontend/src/hooks/useTasks.ts",
+          "frontend/src/hooks/useBalance.ts",
+          "frontend/src/components/dashboard/TaskList.tsx",
+          "frontend/src/components/dashboard/BalancePanel.tsx",
+          "frontend/src/components/dashboard/ReferralPanel.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/DashboardPage.tsx",
+          "frontend/src/components/dashboard/TaskList.tsx",
+          "frontend/src/components/dashboard/BalancePanel.tsx",
+          "frontend/src/components/dashboard/ReferralPanel.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Implement core backend data models and APIs in the single Motoko main actor to support: task creation/listing, per-student task status (e.g., available/in-progress/completed), wallet balances, referral relationships, and a computed leaderboard.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Add an admin panel UI and backend authorization to allow admins to add/manage tasks (create, update, enable/disable, and list). Provide an initial admin allowlist mechanism that can be configured in code.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/AdminPage.tsx",
+          "frontend/src/components/routing/AdminRoute.tsx",
+          "frontend/src/components/admin/TaskEditorDialog.tsx",
+          "frontend/src/hooks/useAdminTasks.ts",
+          "frontend/src/components/shared/AccessDenied.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/AdminPage.tsx",
+          "frontend/src/components/routing/AdminRoute.tsx",
+          "frontend/src/components/admin/TaskEditorDialog.tsx",
+          "frontend/src/components/shared/AccessDenied.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Implement the live earnings counter component on the landing page with a believable animated count-up effect, backed by a backend value and/or deterministic client-side animation, without requiring real-time sockets.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/landing/LiveEarningsCounter.tsx",
+          "frontend/src/hooks/useTotalEarnings.ts",
+          "frontend/src/pages/LandingPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/landing/LiveEarningsCounter.tsx",
+          "frontend/src/pages/LandingPage.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/authorization/MixinAuthorization.mo",
+    "backend/authorization/access-control.mo",
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/package.json",
+    "build-template/pnpm-lock.yaml",
+    "build-template/pnpm-workspace.yaml",
+    "build-template/scripts/prune-unused-images.js",
+    "build-template/scripts/resize-images.js",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/backend/system-idl/aaaaa-aa.did",
+    "build-template/src/frontend/canister.yaml",
+    "build-template/src/frontend/components.json",
+    "build-template/src/frontend/env.json",
+    "build-template/src/frontend/eslint-rules/no-bigint-in-query-keys.js",
+    "build-template/src/frontend/eslint-rules/require-internet-identity-provider.js",
+    "build-template/src/frontend/eslint.config.js",
+    "build-template/src/frontend/package.json",
+    "build-template/src/frontend/postcss.config.js",
+    "build-template/src/frontend/src/components/ui/accordion.tsx",
+    "build-template/src/frontend/src/components/ui/alert-dialog.tsx",
+    "build-template/src/frontend/src/components/ui/alert.tsx",
+    "build-template/src/frontend/src/components/ui/aspect-ratio.tsx",
+    "build-template/src/frontend/src/components/ui/avatar.tsx",
+    "build-template/src/frontend/src/components/ui/badge.tsx",
+    "build-template/src/frontend/src/components/ui/breadcrumb.tsx",
+    "build-template/src/frontend/src/components/ui/button.tsx",
+    "build-template/src/frontend/src/components/ui/calendar.tsx",
+    "build-template/src/frontend/src/components/ui/card.tsx",
+    "build-template/src/frontend/src/components/ui/carousel.tsx",
+    "build-template/src/frontend/src/components/ui/chart.tsx",
+    "build-template/src/frontend/src/components/ui/checkbox.tsx",
+    "build-template/src/frontend/src/components/ui/collapsible.tsx",
+    "build-template/src/frontend/src/components/ui/command.tsx",
+    "build-template/src/frontend/src/components/ui/context-menu.tsx",
+    "build-template/src/frontend/src/components/ui/dialog.tsx",
+    "build-template/src/frontend/src/components/ui/drawer.tsx",
+    "build-template/src/frontend/src/components/ui/dropdown-menu.tsx",
+    "build-template/src/frontend/src/components/ui/form.tsx",
+    "build-template/src/frontend/src/components/ui/hover-card.tsx",
+    "build-template/src/frontend/src/components/ui/input-otp.tsx",
+    "build-template/src/frontend/src/components/ui/input.tsx",
+    "build-template/src/frontend/src/components/ui/label.tsx",
+    "build-template/src/frontend/src/components/ui/menubar.tsx",
+    "build-template/src/frontend/src/components/ui/navigation-menu.tsx",
+    "build-template/src/frontend/src/components/ui/pagination.tsx",
+    "build-template/src/frontend/src/components/ui/popover.tsx",
+    "build-template/src/frontend/src/components/ui/progress.tsx",
+    "build-template/src/frontend/src/components/ui/radio-group.tsx",
+    "build-template/src/frontend/src/components/ui/resizable.tsx",
+    "build-template/src/frontend/src/components/ui/scroll-area.tsx",
+    "build-template/src/frontend/src/components/ui/select.tsx",
+    "build-template/src/frontend/src/components/ui/separator.tsx",
+    "build-template/src/frontend/src/components/ui/sheet.tsx",
+    "build-template/src/frontend/src/components/ui/sidebar.tsx",
+    "build-template/src/frontend/src/components/ui/skeleton.tsx",
+    "build-template/src/frontend/src/components/ui/slider.tsx",
+    "build-template/src/frontend/src/components/ui/sonner.tsx",
+    "build-template/src/frontend/src/components/ui/switch.tsx",
+    "build-template/src/frontend/src/components/ui/table.tsx",
+    "build-template/src/frontend/src/components/ui/tabs.tsx",
+    "build-template/src/frontend/src/components/ui/textarea.tsx",
+    "build-template/src/frontend/src/components/ui/toggle-group.tsx",
+    "build-template/src/frontend/src/components/ui/toggle.tsx",
+    "build-template/src/frontend/src/components/ui/tooltip.tsx",
+    "build-template/src/frontend/src/hooks/use-mobile.tsx",
+    "build-template/src/frontend/src/lib/utils.ts",
+    "build-template/src/frontend/tsconfig.json",
+    "build-template/src/frontend/vite.config.js",
+    "build-template/tsconfig.json",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/public/assets/generated/neoearn-favicon.dim_64x64.png",
+    "frontend/public/assets/generated/neoearn-hero-bg.dim_1920x1080.png",
+    "frontend/public/assets/generated/neoearn-logo.dim_512x512.png",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/admin/AdminTaskTable.tsx",
+    "frontend/src/components/admin/TaskEditorDialog.tsx",
+    "frontend/src/components/ads/AdSlot.tsx",
+    "frontend/src/components/auth/ProfileSetupModal.tsx",
+    "frontend/src/components/dashboard/BalancePanel.tsx",
+    "frontend/src/components/dashboard/ReferralPanel.tsx",
+    "frontend/src/components/dashboard/TaskList.tsx",
+    "frontend/src/components/effects/OrbAccent.tsx",
+    "frontend/src/components/effects/StarfieldBackground.tsx",
+    "frontend/src/components/landing/EarningMethods.tsx",
+    "frontend/src/components/landing/Footer.tsx",
+    "frontend/src/components/landing/HowItWorks.tsx",
+    "frontend/src/components/landing/LeaderboardSection.tsx",
+    "frontend/src/components/landing/LiveEarningsCounter.tsx",
+    "frontend/src/components/landing/TestimonialsSection.tsx",
+    "frontend/src/components/layout/NeoHeader.tsx",
+    "frontend/src/components/layout/NeoLayout.tsx",
+    "frontend/src/components/routing/AdminRoute.tsx",
+    "frontend/src/components/routing/ProtectedRoute.tsx",
+    "frontend/src/components/shared/AccessDenied.tsx",
+    "frontend/src/config.ts",
+    "frontend/src/data/testimonials.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useCurrentUser.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/usePrefersReducedMotion.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/AdminPage.tsx",
+    "frontend/src/pages/DashboardPage.tsx",
+    "frontend/src/pages/LandingPage.tsx",
+    "frontend/src/ui-summary.json",
+    "frontend/src/utils/StorageClient.ts",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

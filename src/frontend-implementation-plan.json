@@ -1,0 +1,440 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "NeoEarn futuristic themed frontend with landing, auth-gated dashboard, admin UI, and leaderboard",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create a responsive NeoEarn landing page with a consistent futuristic 2050 theme (dark space gradient, neon accents, glassmorphism, smooth transitions, modern typography).",
+      "acceptanceCriteria": [
+        "Landing page uses a dark space gradient background and glassmorphism card styling across sections",
+        "Buttons and key CTAs have neon glow styling in blue/pink and visible hover/focus states",
+        "Typography is modern and consistent; spacing and layout are coherent on mobile and desktop"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the app shell and route layout that hosts the landing page and shared futuristic layout styling (navigation/header wrapper)."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Add global theme tokens and base styles for the NeoEarn 2050 look (dark space background, neon accent utilities, glassmorphism surfaces, focus-visible styles, smooth transitions) while keeping accessibility/contrast in mind."
+        },
+        {
+          "path": "frontend/src/components/layout/NeoLayout.tsx",
+          "operation": "create",
+          "description": "Create a reusable layout component that applies the site-wide dark gradient background, content container spacing, and layered/glass panel patterns used across pages."
+        },
+        {
+          "path": "frontend/src/pages/LandingPage.tsx",
+          "operation": "create",
+          "description": "Implement the landing page structure using the shared layout and glassmorphism/neon styling, ensuring responsive section spacing and readable content over the dark background."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement all required landing page sections and English content with exact hero headline and CTA label, plus footer social links with safe external handling.",
+      "acceptanceCriteria": [
+        "All listed sections render on the landing page with the specified headings/labels",
+        "Hero CTA is visually prominent and keyboard accessible",
+        "Footer includes social link placeholders (e.g., X, Instagram, YouTube, Discord) with safe external-link handling (target=_blank + rel)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/LandingPage.tsx",
+          "operation": "modify",
+          "description": "Add the required sections: Hero (headline exactly “Earn From The Future 🚀” and primary CTA exactly “Start Earning Free”), How It Works (3 steps with icons), Earning Methods (Freelancing, AI Tasks/Quizzes, Notes Selling, Referral Program), Live earnings counter, Student leaderboard, Testimonials, and Footer social links with target=_blank + rel=safe values."
+        },
+        {
+          "path": "frontend/src/components/landing/HowItWorks.tsx",
+          "operation": "create",
+          "description": "Create a 3-step How It Works section component with icon support and glassmorphism styling."
+        },
+        {
+          "path": "frontend/src/components/landing/EarningMethods.tsx",
+          "operation": "create",
+          "description": "Create the Earning Methods section component rendering the four required methods as neon/glass cards."
+        },
+        {
+          "path": "frontend/src/components/landing/Footer.tsx",
+          "operation": "create",
+          "description": "Create a footer with social link placeholders and safe external-link handling, using the same futuristic theme styling."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the Landing page route into the application and ensure navigation/CTA can reach the auth flow/dashboard route."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Add a performant particle/star background that is behind content and respects prefers-reduced-motion and a user toggle.",
+      "acceptanceCriteria": [
+        "Star/particle effect renders behind content without harming readability",
+        "Animations respect prefers-reduced-motion (reduced or disabled when enabled)",
+        "No major FPS drops on typical laptops/phones (keep particle count reasonable)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/effects/StarfieldBackground.tsx",
+          "operation": "create",
+          "description": "Implement a lightweight starfield/particle background (e.g., canvas-based) rendered behind content with configurable density and an option to disable when prefers-reduced-motion is enabled."
+        },
+        {
+          "path": "frontend/src/hooks/usePrefersReducedMotion.ts",
+          "operation": "create",
+          "description": "Add a hook to detect prefers-reduced-motion and expose a boolean for effects/animations to reduce or disable."
+        },
+        {
+          "path": "frontend/src/components/controls/MotionToggle.tsx",
+          "operation": "create",
+          "description": "Add a small UI control to allow users to toggle/reduce motion effects (persisted in localStorage) and apply it to the starfield component."
+        },
+        {
+          "path": "frontend/src/components/layout/NeoLayout.tsx",
+          "operation": "modify",
+          "description": "Render StarfieldBackground behind the main content and connect the reduced-motion preference and user toggle state."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Add subtle 3D futuristic depth cues (layered glass, glow/lighting, parallax) and an optional decorative 3D accent element that does not block usability.",
+      "acceptanceCriteria": [
+        "UI shows consistent depth styling (shadows/blur/border highlights) on cards and panels",
+        "Any 3D accent is decorative, non-blocking, and hidden/reduced on small screens if needed",
+        "Interactions remain usable and readable on mobile"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/effects/OrbAccent.tsx",
+          "operation": "create",
+          "description": "Create an optional decorative accent element (e.g., rotating wireframe orb or layered glow SVG/canvas) that can be disabled for reduced motion and hidden on small screens."
+        },
+        {
+          "path": "frontend/src/hooks/useParallax.ts",
+          "operation": "create",
+          "description": "Add a small hook to apply subtle parallax transforms to designated decorative layers while respecting reduced motion."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Extend global styles with consistent depth cues (glass borders, inner highlights, neon glow shadows) and ensure they degrade gracefully on mobile and reduced motion."
+        },
+        {
+          "path": "frontend/src/pages/LandingPage.tsx",
+          "operation": "modify",
+          "description": "Integrate OrbAccent and subtle parallax/layered glass patterns in the hero/section headers without obscuring text or CTAs."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement student authentication with Internet Identity (login/logout) and use the authenticated principal for student features, keeping landing page public and gating dashboard.",
+      "acceptanceCriteria": [
+        "Unauthenticated users can access the landing page but are prompted to log in to access the dashboard",
+        "Authenticated session shows user state (logged in/logged out) in the UI",
+        "Backend methods that modify student data require a valid caller identity"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/auth/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create a login/logout button using the existing Internet Identity hook. Use the selected authorization component guidance for login/logout state and make sure to clear cached data on logout (Verify the component's usage instructions before implementing.)"
+        },
+        {
+          "path": "frontend/src/components/auth/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Create a first-login profile setup modal prompting for a display name and saving it via backend getCallerUserProfile/saveCallerUserProfile. Compose shadcn-ui dialog/input/button primitives as available (do not modify immutable ui paths). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useCurrentUser.ts",
+          "operation": "create",
+          "description": "Add a hook that combines identity state, getCallerUserRole, and getCallerUserProfile to provide a single current-user model and loading states; follow the authorization component guidance to avoid profile modal flash (Verify the component's usage instructions before implementing.)"
+        },
+        {
+          "path": "frontend/src/components/routing/ProtectedRoute.tsx",
+          "operation": "create",
+          "description": "Add a route guard wrapper that blocks dashboard/admin routes for unauthenticated users and renders a login prompt/CTA."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire login state into the header/navigation (show LoginButton and user name when available) and gate dashboard routes with ProtectedRoute."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Create an authenticated student dashboard showing task list, wallet balance, and referral summary panel, populated from backend calls.",
+      "acceptanceCriteria": [
+        "Dashboard is only accessible to authenticated users",
+        "Task list loads from backend and shows at least: title, type/category, reward, and status",
+        "Wallet balance is shown in a dedicated widget/panel and updates after completing a task or receiving referral rewards",
+        "Referral panel shows the user referral code/link and basic stats (e.g., total referrals, rewards earned)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "create",
+          "description": "Implement the student dashboard page UI (glass panels) including a task list section, wallet balance widget, and referral summary panel; ensure it is only reachable through ProtectedRoute."
+        },
+        {
+          "path": "frontend/src/hooks/useTasks.ts",
+          "operation": "create",
+          "description": "Add React Query hooks to load tasks from backend listTasks and expose loading/empty/error states for the dashboard."
+        },
+        {
+          "path": "frontend/src/hooks/useBalance.ts",
+          "operation": "create",
+          "description": "Add a hook to fetch and refresh the current student's wallet balance using the authenticated principal and backend getStudentBalance."
+        },
+        {
+          "path": "frontend/src/components/dashboard/TaskList.tsx",
+          "operation": "create",
+          "description": "Create a task list component rendering title, task type/category, reward, and enabled/status display (read-only UI to match current backend interface)."
+        },
+        {
+          "path": "frontend/src/components/dashboard/BalancePanel.tsx",
+          "operation": "create",
+          "description": "Create a balance widget/panel with futuristic styling and clear numeric formatting."
+        },
+        {
+          "path": "frontend/src/components/dashboard/ReferralPanel.tsx",
+          "operation": "create",
+          "description": "Create a referral summary panel that displays a referral code/link derived from the current principal and placeholder stats until backend referral stats are exposed."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register the /dashboard route (or equivalent) and ensure navigation and the hero CTA can lead users toward the dashboard/login flow."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Add an admin panel UI to create and manage tasks, with admin-only route guarding and graceful unauthorized handling.",
+      "acceptanceCriteria": [
+        "Only authorized admin principals can access admin UI routes and invoke admin backend methods",
+        "Admin can create a task with at least: title, description, category/type, reward amount, and active flag",
+        "Non-admin users cannot call admin methods (backend rejects)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminPage.tsx",
+          "operation": "create",
+          "description": "Implement an admin panel page that lists tasks and allows create/update and enable/disable using backend createTask/updateTask/toggleTaskEnable. Use shadcn-ui form, dialog, table components as available (compose only; do not modify immutable ui paths). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/routing/AdminRoute.tsx",
+          "operation": "create",
+          "description": "Create an admin-only guard that checks backend isCallerAdmin (and/or getCallerUserRole) and shows an AccessDenied-style view for unauthorized users per authorization component guidance (Verify the component's usage instructions before implementing.)"
+        },
+        {
+          "path": "frontend/src/components/admin/TaskEditorDialog.tsx",
+          "operation": "create",
+          "description": "Create a task create/edit dialog supporting title, description, task type/category, reward, and enabled flag; integrates with React Query invalidation after saves. Compose shadcn-ui dialog/inputs/buttons (Verify the component's usage instructions before implementing.)"
+        },
+        {
+          "path": "frontend/src/hooks/useAdminTasks.ts",
+          "operation": "create",
+          "description": "Add hooks/mutations for admin task operations (list, create, update, toggle enable) with error handling for authorization failures."
+        },
+        {
+          "path": "frontend/src/components/shared/AccessDenied.tsx",
+          "operation": "create",
+          "description": "Add an access denied screen/component used by AdminRoute (and optionally ProtectedRoute) with a clear message and navigation back to landing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the admin route into the router and navigation (only show admin nav entry when admin status is confirmed) while keeping the landing page public."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Implement a live earnings counter on the landing page with a believable animated count-up based on backend total earnings, without WebSockets, respecting reduced motion.",
+      "acceptanceCriteria": [
+        "Counter animates smoothly on load and when visible (intersection/scroll-based trigger acceptable)",
+        "Value persists or is derived from backend state (e.g., total rewards distributed) and does not require WebSockets",
+        "Animation respects prefers-reduced-motion"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/landing/LiveEarningsCounter.tsx",
+          "operation": "create",
+          "description": "Create the live earnings counter component that fetches backend getTotalEarnings and animates a count-up on visibility (IntersectionObserver) with reduced-motion fallback."
+        },
+        {
+          "path": "frontend/src/hooks/useTotalEarnings.ts",
+          "operation": "create",
+          "description": "Add a React Query hook to fetch total earnings from backend getTotalEarnings for the counter and allow periodic refetch (non-realtime)."
+        },
+        {
+          "path": "frontend/src/pages/LandingPage.tsx",
+          "operation": "modify",
+          "description": "Place LiveEarningsCounter in the required landing page section and ensure the animation does not reduce readability over the hero background."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Implement a privacy-safe student leaderboard section on the landing page sourced from backend leaderboard data.",
+      "acceptanceCriteria": [
+        "Leaderboard displays rank, display name/alias (not raw principal by default), and earnings/points",
+        "Backend provides a query method to fetch top N leaderboard entries",
+        "UI handles empty state gracefully"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/landing/LeaderboardSection.tsx",
+          "operation": "create",
+          "description": "Create a leaderboard section that fetches backend getLeaderboard, renders rank and earnings, and resolves display names via getUserProfile where available (fallback to privacy-safe aliases)."
+        },
+        {
+          "path": "frontend/src/hooks/useLeaderboard.ts",
+          "operation": "create",
+          "description": "Add a hook to fetch leaderboard data from backend getLeaderboard and optionally batch/sequence profile lookups for display names, with empty/error states."
+        },
+        {
+          "path": "frontend/src/pages/LandingPage.tsx",
+          "operation": "modify",
+          "description": "Integrate the leaderboard section into the landing page and ensure its styling matches glassmorphism/neon theme and remains responsive."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Add testimonial seed data and render testimonials as responsive glassmorphism/neon cards.",
+      "acceptanceCriteria": [
+        "Testimonials render as cards with name, short quote, and optional rating/role",
+        "Layout adapts to mobile (single column) and desktop (grid)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/data/testimonials.ts",
+          "operation": "create",
+          "description": "Add static seed testimonial data (name, quote, optional role/rating) for initial rendering."
+        },
+        {
+          "path": "frontend/src/components/landing/TestimonialsSection.tsx",
+          "operation": "create",
+          "description": "Create a testimonials section rendering the seed data as glassmorphism/neon cards with a responsive grid layout."
+        },
+        {
+          "path": "frontend/src/pages/LandingPage.tsx",
+          "operation": "modify",
+          "description": "Place TestimonialsSection in the required landing page order and ensure spacing/contrast is accessible on dark backgrounds."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Reserve AdSense-ready ad slot placeholders in non-intrusive positions without adding any external ad scripts.",
+      "acceptanceCriteria": [
+        "Ad placeholder components exist with standard ad sizes (e.g., 320x100 mobile, 728x90 leaderboard, 300x250 rectangle)",
+        "No third-party ad scripts are included; placeholders are purely layout-ready",
+        "Ad slots do not break responsiveness or overlap key CTAs"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ads/AdSlot.tsx",
+          "operation": "create",
+          "description": "Create an AdSlot placeholder component supporting standard sizes (320x100, 728x90, 300x250) with clear labeling and non-intrusive styling."
+        },
+        {
+          "path": "frontend/src/pages/LandingPage.tsx",
+          "operation": "modify",
+          "description": "Insert AdSlot placeholders between appropriate landing sections (and/or a desktop sidebar region) ensuring they do not overlap or distract from the primary CTA."
+        },
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "modify",
+          "description": "Optionally add a non-intrusive sidebar AdSlot placeholder on desktop layout only, ensuring no interference with task completion UX."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Ensure full responsiveness and accessibility across pages/sections (keyboard navigation, contrast, focus states, mobile breakpoints).",
+      "acceptanceCriteria": [
+        "Meets basic accessibility: focus styles visible, semantic headings, buttons/links labeled",
+        "No horizontal scrolling on mobile; sections stack correctly",
+        "Primary CTA remains prominent and reachable on mobile"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add/adjust global focus-visible styles, default link/button states, and contrast-safe neon variants to meet basic accessibility requirements."
+        },
+        {
+          "path": "frontend/src/pages/LandingPage.tsx",
+          "operation": "modify",
+          "description": "Ensure semantic heading structure, keyboard accessible CTAs, and responsive stacking (no horizontal overflow) across all landing sections."
+        },
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "modify",
+          "description": "Ensure dashboard panels are accessible (labels, focus order) and responsive on common mobile breakpoints."
+        },
+        {
+          "path": "frontend/src/pages/AdminPage.tsx",
+          "operation": "modify",
+          "description": "Ensure admin forms/tables/dialogs are keyboard navigable, properly labeled, and responsive (especially dialogs on mobile)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Add required generated static images (logo, favicon, hero background) under public assets and use them in the UI without backend image serving.",
+      "acceptanceCriteria": [
+        "Generated images are stored under frontend/public/assets/generated and referenced directly by the frontend",
+        "Site uses the generated logo in the navbar/hero and the favicon in the document head",
+        "Hero/landing visuals incorporate the generated space background (or blended with gradients) without harming readability"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/neoearn-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated NeoEarn logo asset to the static public assets directory for direct frontend use."
+        },
+        {
+          "path": "frontend/public/assets/generated/neoearn-favicon.dim_64x64.png",
+          "operation": "create",
+          "description": "Add the generated NeoEarn favicon asset to the static public assets directory for direct frontend use."
+        },
+        {
+          "path": "frontend/public/assets/generated/neoearn-hero-bg.dim_1920x1080.png",
+          "operation": "create",
+          "description": "Add the generated deep-space nebula hero background asset to the static public assets directory for direct frontend use."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Reference the favicon image at frontend/public/assets/generated/neoearn-favicon.dim_64x64.png in the document head."
+        },
+        {
+          "path": "frontend/src/components/layout/NeoHeader.tsx",
+          "operation": "create",
+          "description": "Create a header/navigation component that displays the generated logo from frontend/public/assets/generated/neoearn-logo.dim_512x512.png alongside auth controls and primary navigation."
+        },
+        {
+          "path": "frontend/src/components/layout/NeoLayout.tsx",
+          "operation": "modify",
+          "description": "Integrate NeoHeader and incorporate the generated hero background (frontend/public/assets/generated/neoearn-hero-bg.dim_1920x1080.png) blended with gradients to preserve readability."
+        },
+        {
+          "path": "frontend/src/pages/LandingPage.tsx",
+          "operation": "modify",
+          "description": "Use the generated hero background (frontend/public/assets/generated/neoearn-hero-bg.dim_1920x1080.png) in the hero/landing visuals and ensure text contrast remains readable."
+        }
+      ]
+    }
+  ]
+}

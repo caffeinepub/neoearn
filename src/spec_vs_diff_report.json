@@ -1,0 +1,102 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-14T19:53:16.820Z",
+  "summary": "Diff adds a Motoko backend actor with task CRUD and basic authz checks, plus a new TanStack Router-based frontend with landing/dashboard/admin scaffolding, neon/glass styling components, starfield + orb effects, earnings counter, leaderboard UI, testimonials UI, and an ad-slot placeholder component. Some requested dashboard/referral/task-status and ad-slot placement requirements are not evidenced in the provided diff summary.",
+  "missing_requirements": [
+    {
+      "id": "REQ-6",
+      "requirement": "Dashboard task list shows at least: title, type/category, reward, and status (available/in-progress/completed).",
+      "reason": "The TaskList UI renders title/description/type and reward, but no per-student task status is displayed anywhere in the shown component.",
+      "evidence": [
+        "frontend/src/components/dashboard/TaskList.tsx"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Referral summary panel shows referral code/link and basic stats (e.g., total referrals, rewards earned) sourced from backend state.",
+      "reason": "ReferralPanel shows a derived referral code/link, but the stats are hardcoded to 0/0 and there is no evidence of backend-backed referral counts or rewards being queried.",
+      "evidence": [
+        "frontend/src/components/dashboard/ReferralPanel.tsx"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "Backend supports per-student task status (available/in-progress/completed) and student-specific reads/writes for task status and wallet updates after completion/referrals.",
+      "reason": "The shown backend Task type has no per-student status fields, and the shown frontend task list uses only the Task shape (no status). Backend code is truncated before any task-completion/status APIs are evidenced.",
+      "evidence": [
+        "backend/main.mo (truncated)",
+        "frontend/src/components/dashboard/TaskList.tsx"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "requirement": "AdSense-ready layout reserves clearly marked ad slots in non-intrusive positions on the landing page (and/or desktop sidebar) using standard sizes.",
+      "reason": "An AdSlot component exists, but there is no evidence in the diff summary that it is actually placed into the landing page layout/sections.",
+      "evidence": [
+        "frontend/src/components/ads/AdSlot.tsx"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "requirement": "Favicon is used in the document head (and required generated static images are added under frontend/public/assets/generated).",
+      "reason": "Header/Footer reference the logo asset path, but the diff summary does not show any document-head changes for favicon nor the actual added image files (they may be among omitted files).",
+      "evidence": [
+        "frontend/src/components/layout/NeoHeader.tsx (truncated)",
+        "frontend/src/components/landing/Footer.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Footer includes a promotional attribution link to caffeine.ai with UTM parameters.",
+      "reason": "BuildRequest does not request any third-party promotional footer link; it only requires social link placeholders and standard site footer content.",
+      "evidence": [
+        "frontend/src/components/landing/Footer.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/admin/AdminTaskTable.tsx",
+    "frontend/src/components/admin/TaskEditorDialog.tsx",
+    "frontend/src/components/ads/AdSlot.tsx",
+    "frontend/src/components/auth/ProfileSetupModal.tsx",
+    "frontend/src/components/dashboard/BalancePanel.tsx",
+    "frontend/src/components/dashboard/ReferralPanel.tsx",
+    "frontend/src/components/dashboard/TaskList.tsx",
+    "frontend/src/components/effects/OrbAccent.tsx",
+    "frontend/src/components/effects/StarfieldBackground.tsx",
+    "frontend/src/components/landing/EarningMethods.tsx",
+    "frontend/src/components/landing/Footer.tsx",
+    "frontend/src/components/landing/HowItWorks.tsx",
+    "frontend/src/components/landing/LeaderboardSection.tsx",
+    "frontend/src/components/landing/LiveEarningsCounter.tsx",
+    "frontend/src/components/landing/TestimonialsSection.tsx",
+    "frontend/src/components/layout/NeoHeader.tsx",
+    "frontend/src/components/layout/NeoLayout.tsx",
+    "frontend/src/components/routing/AdminRoute.tsx",
+    "frontend/src/components/routing/ProtectedRoute.tsx",
+    "frontend/src/components/shared/AccessDenied.tsx",
+    "frontend/src/data/testimonials.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useCurrentUser.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/usePrefersReducedMotion.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/AdminPage.tsx",
+    "frontend/src/pages/DashboardPage.tsx",
+    "frontend/src/pages/LandingPage.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

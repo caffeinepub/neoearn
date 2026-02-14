@@ -1,0 +1,223 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build “NeoEarn”: a futuristic, universe-themed responsive website for students to earn money online via microtasks, freelancing, AI quizzes/tasks, note selling, and referrals, featuring neon/glassmorphism UI with animations plus core auth, dashboard, wallet, referral tracking, admin task management, and AdSense-ready layout.",
+  "architectural_notes": [
+    "Design direction: dark space (black + deep purple gradient), neon blue/pink glow accents, glassmorphism cards, smooth animations, particle/star background, 3D futuristic 2050 UI aesthetic.",
+    "Site includes both marketing sections (landing page) and authenticated product areas (student dashboard + admin panel).",
+    "Primary earning modes to support: microtasks, freelancing, AI quizzes/tasks, note selling, referral rewards."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Futuristic “NeoEarn” neon logomark on transparent background (neoearn-logo.dim_512x512.png)\n- Simplified neon “N” favicon on transparent background (neoearn-favicon.dim_64x64.png)\n- Deep-space nebula starfield hero background with subtle purple tones (neoearn-hero-bg.dim_1920x1080.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-responsive-landing-page-for-neoearn-with-a-consistent-futuristic-2050-universe-theme-dark-space-background-black-deep-purple-gradient-neon-glowing-accents-blue-and-pink-glassmorphism-cards-smooth-hover-transition-animations-and-clean-modern-futuristic-typography",
+      "title": "Create a responsive landing page for “NeoEarn” with a consistent futuristic 2050 universe theme: dark space background (black + deep purple gradient), neon glowing accents (blue and pink), glassmorphism cards, smooth hover/transition animations, and clean modern futuristic typography.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-required-landing-page-sections-and-content-in-english-hero-section-with-headline-exactly-earn-from-the-future-and-a-primary-cta-button-labeled-exactly-start-earning-free-how-it-works-section-with-3-steps-and-icons-earning-methods-section-covering-freelancing-ai-tasks-quizzes-notes-selling-and-referral-program-live-earnings-counter-section-student-leaderboard-section-testimonials-section-footer-with-social-links",
+      "title": "Implement the required landing page sections and content in English: Hero section with headline exactly “Earn From The Future 🚀” and a primary CTA button labeled exactly “Start Earning Free”; How It Works section with 3 steps and icons; Earning Methods section covering Freelancing, AI Tasks/Quizzes, Notes Selling, and Referral Program; Live earnings counter section; Student leaderboard section; Testimonials section; Footer with social links.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-particle-star-background-effect-that-performs-well-and-can-be-toggled-or-reduced-for-users-who-prefer-reduced-motion",
+      "title": "Add a particle/star background effect that performs well and can be toggled or reduced for users who prefer reduced motion.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-subtle-3d-futuristic-ui-feel-using-depth-cues-e-g-layered-glass-cards-lighting-glow-parallax-and-optionally-a-lightweight-3d-accent-element-e-g-rotating-wireframe-orb-without-blocking-usability",
+      "title": "Add a subtle “3D futuristic UI” feel using depth cues (e.g., layered glass cards, lighting/glow, parallax) and optionally a lightweight 3D accent element (e.g., rotating wireframe orb) without blocking usability.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-student-authentication-using-internet-identity-login-logout-and-use-the-authenticated-principal-as-the-student-identity-for-all-student-features",
+      "title": "Implement student authentication using Internet Identity (login/logout) and use the authenticated principal as the student identity for all student features.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-student-dashboard-page-that-displays-a-task-list-micro-tasks-ai-tasks-freelancing-opportunities-note-selling-tasks-as-task-types-a-wallet-balance-display-and-a-referral-summary-panel",
+      "title": "Create a student dashboard page that displays: a task list (micro tasks / AI tasks / freelancing opportunities / note selling tasks as task types), a wallet balance display, and a referral summary panel.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-admin-panel-ui-and-backend-authorization-to-allow-admins-to-add-manage-tasks-create-update-enable-disable-and-list-provide-an-initial-admin-allowlist-mechanism-that-can-be-configured-in-code",
+      "title": "Add an admin panel UI and backend authorization to allow admins to add/manage tasks (create, update, enable/disable, and list). Provide an initial admin allowlist mechanism that can be configured in code.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-live-earnings-counter-component-on-the-landing-page-with-a-believable-animated-count-up-effect-backed-by-a-backend-value-and-or-deterministic-client-side-animation-without-requiring-real-time-sockets",
+      "title": "Implement the live earnings counter component on the landing page with a believable animated count-up effect, backed by a backend value and/or deterministic client-side animation, without requiring real-time sockets.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-student-leaderboard-section-to-display-a-ranked-list-of-students-privacy-safe-with-earnings-and-or-points-sourced-from-backend",
+      "title": "Implement the student leaderboard section to display a ranked list of students (privacy-safe) with earnings and/or points, sourced from backend.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-testimonial-data-and-rendering-static-seed-data-is-acceptable-initially-with-the-same-glassmorphism-neon-styling-and-responsive-layout",
+      "title": "Add testimonial data and rendering (static seed data is acceptable initially) with the same glassmorphism/neon styling and responsive layout.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-an-adsense-ready-layout-by-reserving-clearly-marked-ad-slots-placeholders-in-non-intrusive-positions-e-g-between-sections-sidebar-area-on-desktop-without-integrating-any-external-ad-scripts",
+      "title": "Create an “AdSense-ready” layout by reserving clearly marked ad slots (placeholders) in non-intrusive positions (e.g., between sections, sidebar area on desktop) without integrating any external ad scripts.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-all-pages-sections-are-fully-responsive-and-accessible-keyboard-navigable-proper-contrast-for-neon-on-dark-and-usable-on-common-mobile-breakpoints",
+      "title": "Ensure all pages/sections are fully responsive and accessible: keyboard navigable, proper contrast for neon-on-dark, and usable on common mobile breakpoints.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-required-generated-static-images-to-the-frontend-and-use-them-in-the-ui-logo-favicon-hero-background-from-the-static-assets-directory-do-not-serve-images-through-the-backend",
+      "title": "Add required generated static images to the frontend and use them in the UI (logo/favicon/hero background) from the static assets directory (do not serve images through the backend).",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create NeoEarn landing page with futuristic space/neon/glassmorphism design (dark gradient background, neon buttons, smooth animations, particle/star effect, 3D futuristic UI, modern typography)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Hero section with headline “Earn From The Future” and CTA button “Start Earning Free”",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "How It Works section: 3 steps with icons",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Earning Methods section covering Freelancing, AI Tasks/Quizzes, Notes Selling, Referral Program",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Live earnings counter component/section",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Student leaderboard section",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Testimonials section",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Footer with social links",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Student authentication: login & signup system",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Student dashboard with task list",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Wallet balance display for students",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Referral tracking system (student referrals + rewards tracking)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Admin panel to add/manage tasks",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "AdSense-ready layout and placements",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Responsive design for mobile and desktop across all pages/sections",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-22",
+      "summary": "Implement core backend data models and APIs in the single Motoko main actor to support: task creation/listing, per-student task status (e.g., available/in-progress/completed), wallet balances, referral relationships, and a computed leaderboard.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "NeoEarn",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

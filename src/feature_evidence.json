@@ -1,0 +1,286 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-responsive-landing-page-for-neoearn-with-a-consistent-futuristic-2050-universe-theme-dark-space-background-black-deep-purple-gradient-neon-glowing-accents-blue-and-pink-glassmorphism-cards-smooth-hover-transition-animations-and-clean-modern-futuristic-typography",
+      "featureTitle": "Create a responsive landing page for “NeoEarn” with a consistent futuristic 2050 universe theme: dark space background (black + deep purple gradient), neon glowing accents (blue and pink), glassmorphism cards, smooth hover/transition animations, and clean modern futuristic typography.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/NeoLayout.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/LandingPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-required-landing-page-sections-and-content-in-english-hero-section-with-headline-exactly-earn-from-the-future-and-a-primary-cta-button-labeled-exactly-start-earning-free-how-it-works-section-with-3-steps-and-icons-earning-methods-section-covering-freelancing-ai-tasks-quizzes-notes-selling-and-referral-program-live-earnings-counter-section-student-leaderboard-section-testimonials-section-footer-with-social-links",
+      "featureTitle": "Implement the required landing page sections and content in English: Hero section with headline exactly “Earn From The Future 🚀” and a primary CTA button labeled exactly “Start Earning Free”; How It Works section with 3 steps and icons; Earning Methods section covering Freelancing, AI Tasks/Quizzes, Notes Selling, and Referral Program; Live earnings counter section; Student leaderboard section; Testimonials section; Footer with social links.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/landing/EarningMethods.tsx",
+        "frontend/src/components/landing/Footer.tsx",
+        "frontend/src/components/landing/HowItWorks.tsx",
+        "frontend/src/pages/LandingPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-particle-star-background-effect-that-performs-well-and-can-be-toggled-or-reduced-for-users-who-prefer-reduced-motion",
+      "featureTitle": "Add a particle/star background effect that performs well and can be toggled or reduced for users who prefer reduced motion.",
+      "files": [
+        "frontend/src/components/effects/StarfieldBackground.tsx",
+        "frontend/src/components/layout/NeoLayout.tsx",
+        "frontend/src/hooks/usePrefersReducedMotion.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-subtle-3d-futuristic-ui-feel-using-depth-cues-e-g-layered-glass-cards-lighting-glow-parallax-and-optionally-a-lightweight-3d-accent-element-e-g-rotating-wireframe-orb-without-blocking-usability",
+      "featureTitle": "Add a subtle “3D futuristic UI” feel using depth cues (e.g., layered glass cards, lighting/glow, parallax) and optionally a lightweight 3D accent element (e.g., rotating wireframe orb) without blocking usability.",
+      "files": [
+        "frontend/src/components/effects/OrbAccent.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/LandingPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-student-authentication-using-internet-identity-login-logout-and-use-the-authenticated-principal-as-the-student-identity-for-all-student-features",
+      "featureTitle": "Implement student authentication using Internet Identity (login/logout) and use the authenticated principal as the student identity for all student features.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/auth/ProfileSetupModal.tsx",
+        "frontend/src/components/routing/ProtectedRoute.tsx",
+        "frontend/src/hooks/useCurrentUser.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-student-dashboard-page-that-displays-a-task-list-micro-tasks-ai-tasks-freelancing-opportunities-note-selling-tasks-as-task-types-a-wallet-balance-display-and-a-referral-summary-panel",
+      "featureTitle": "Create a student dashboard page that displays: a task list (micro tasks / AI tasks / freelancing opportunities / note selling tasks as task types), a wallet balance display, and a referral summary panel.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/dashboard/BalancePanel.tsx",
+        "frontend/src/components/dashboard/ReferralPanel.tsx",
+        "frontend/src/components/dashboard/TaskList.tsx",
+        "frontend/src/pages/DashboardPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-an-admin-panel-ui-and-backend-authorization-to-allow-admins-to-add-manage-tasks-create-update-enable-disable-and-list-provide-an-initial-admin-allowlist-mechanism-that-can-be-configured-in-code",
+      "featureTitle": "Add an admin panel UI and backend authorization to allow admins to add/manage tasks (create, update, enable/disable, and list). Provide an initial admin allowlist mechanism that can be configured in code.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/admin/TaskEditorDialog.tsx",
+        "frontend/src/components/routing/AdminRoute.tsx",
+        "frontend/src/components/shared/AccessDenied.tsx",
+        "frontend/src/pages/AdminPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-live-earnings-counter-component-on-the-landing-page-with-a-believable-animated-count-up-effect-backed-by-a-backend-value-and-or-deterministic-client-side-animation-without-requiring-real-time-sockets",
+      "featureTitle": "Implement the live earnings counter component on the landing page with a believable animated count-up effect, backed by a backend value and/or deterministic client-side animation, without requiring real-time sockets.",
+      "files": [
+        "frontend/src/components/landing/LiveEarningsCounter.tsx",
+        "frontend/src/pages/LandingPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-student-leaderboard-section-to-display-a-ranked-list-of-students-privacy-safe-with-earnings-and-or-points-sourced-from-backend",
+      "featureTitle": "Implement the student leaderboard section to display a ranked list of students (privacy-safe) with earnings and/or points, sourced from backend.",
+      "files": [
+        "frontend/src/components/landing/LeaderboardSection.tsx",
+        "frontend/src/pages/LandingPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-testimonial-data-and-rendering-static-seed-data-is-acceptable-initially-with-the-same-glassmorphism-neon-styling-and-responsive-layout",
+      "featureTitle": "Add testimonial data and rendering (static seed data is acceptable initially) with the same glassmorphism/neon styling and responsive layout.",
+      "files": [
+        "frontend/src/components/landing/TestimonialsSection.tsx",
+        "frontend/src/data/testimonials.ts",
+        "frontend/src/pages/LandingPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-an-adsense-ready-layout-by-reserving-clearly-marked-ad-slots-placeholders-in-non-intrusive-positions-e-g-between-sections-sidebar-area-on-desktop-without-integrating-any-external-ad-scripts",
+      "featureTitle": "Create an “AdSense-ready” layout by reserving clearly marked ad slots (placeholders) in non-intrusive positions (e.g., between sections, sidebar area on desktop) without integrating any external ad scripts.",
+      "files": [
+        "frontend/src/components/ads/AdSlot.tsx",
+        "frontend/src/pages/DashboardPage.tsx",
+        "frontend/src/pages/LandingPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-ensure-all-pages-sections-are-fully-responsive-and-accessible-keyboard-navigable-proper-contrast-for-neon-on-dark-and-usable-on-common-mobile-breakpoints",
+      "featureTitle": "Ensure all pages/sections are fully responsive and accessible: keyboard navigable, proper contrast for neon-on-dark, and usable on common mobile breakpoints.",
+      "files": [
+        "frontend/src/index.css",
+        "frontend/src/pages/AdminPage.tsx",
+        "frontend/src/pages/DashboardPage.tsx",
+        "frontend/src/pages/LandingPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-required-generated-static-images-to-the-frontend-and-use-them-in-the-ui-logo-favicon-hero-background-from-the-static-assets-directory-do-not-serve-images-through-the-backend",
+      "featureTitle": "Add required generated static images to the frontend and use them in the UI (logo/favicon/hero background) from the static assets directory (do not serve images through the backend).",
+      "files": [
+        "frontend/index.html",
+        "frontend/src/components/layout/NeoHeader.tsx",
+        "frontend/src/components/layout/NeoLayout.tsx",
+        "frontend/src/pages/LandingPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
